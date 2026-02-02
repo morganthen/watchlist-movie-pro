@@ -11,7 +11,7 @@ function Movies() {
   const [error, setError] = useState(null);
   // const [results, setResults] = useState([]);
 
-  const { dispatch, query, results } = useWatchlist();
+  const { watchlist, dispatch, query, results } = useWatchlist();
 
   useEffect(() => {
     if (query.length < 3) {
@@ -87,24 +87,37 @@ function Movies() {
 
         {!isLoading && !error && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {results?.map((movie) => (
-              <Movie
-                key={movie.imdbID}
-                imdbID={movie.imdbID}
-                title={movie.Title}
-                year={movie.Year}
-                poster={movie.Poster}
-              >
-                <Button
-                  movie={movie}
-                  onClick={() => {
-                    dispatch({ type: "ADD_MOVIE", payload: movie });
-                  }}
+            {results?.map((movie) => {
+              const isAdded = watchlist.some(
+                (item) => item.imdbID === movie.imdbID,
+              );
+              return (
+                <Movie
+                  key={movie.imdbID}
+                  imdbID={movie.imdbID}
+                  title={movie.Title}
+                  year={movie.Year}
+                  poster={movie.Poster}
                 >
-                  Add to wishlist
-                </Button>
-              </Movie>
-            ))}
+                  <Button
+                    type={isAdded ? "added" : "add"}
+                    onClick={() =>
+                      !isAdded &&
+                      dispatch({ type: "ADD_MOVIE", payload: movie })
+                    }
+                  >
+                    {isAdded ? (
+                      <span className="flex items-center gap-2">
+                        <span className="text-emerald-500">✓</span> Added to
+                        Watchlist
+                      </span>
+                    ) : (
+                      "Add to Watchlist"
+                    )}
+                  </Button>
+                </Movie>
+              );
+            })}
           </div>
         )}
       </div>
