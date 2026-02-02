@@ -3,7 +3,7 @@ import Movie from "../components/Movie";
 import Button from "../components/Button";
 import { useWatchlist } from "../contexts/WatchlistContext";
 
-export const KEY = "990ebdab";
+const KEY = import.meta.env.VITE_MOVIE_API_KEY;
 
 function Movies() {
   // const [query, setQuery] = useState("");
@@ -28,7 +28,7 @@ function Movies() {
 
       try {
         const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
+          `https://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
           {
             signal: contoller.signal,
           }, // then we connect the cancel button to the fetch call
