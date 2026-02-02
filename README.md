@@ -1,16 +1,43 @@
-# React + Vite
+# 🎬 Watchlist Movie Pro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A dynamic React application that allows users to search for movies using the OMDB API and manage a personal watchlist. This project was built to master React state management, side effects, and professional deployment workflows.
 
-Currently, two official plugins are available:
+watchlist-movie-pro.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Technical Highlights
 
-## React Compiler
+- **Environment Security:** Implemented professional-grade "Secret Management" using environment variables (`.env`) to secure API keys, ensuring no sensitive data is exposed on GitHub.
+- **Version Control:** Managed via Git with a secure **SSH authentication** workflow.
+- **Continuous Deployment:** Hosted on **Vercel** with a CI/CD pipeline—automatically redeploying every time code is pushed to the main branch.
+- **Performance:** Optimized API calls using `AbortController` to handle cleanups and prevent race conditions during rapid searching.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## 🛠️ Built With
 
-## Expanding the ESLint configuration
+- **React** (Hooks, Context API, Custom Reducers)
+- **Vite** (Build Tool)
+- **Tailwind CSS** (Styling)
+- **OMDB API** (External Data)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Installation & Setup
+
+1.  **Clone the repository:**
+    ```bash
+    git clone git@github.com:YOUR_USERNAME/watchlist-movie-pro.git
+    ```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+3.  **Set up your Environment Variables:**
+    Create a `.env` file in the root directory and add your API key:
+    ```text
+    VITE_MOVIE_API_KEY=your_key_here
+    ```
+4.  **Run the app:**
+    ```bash
+    npm run dev
+    ```
+
+## 🧠 What I Learned
+
+During this project, I moved beyond just writing JavaScript and learned how to manage a professional developer environment, including configuring **SSH keys** for GitHub and setting up **production environments on Vercel**.
