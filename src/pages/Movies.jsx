@@ -101,6 +101,7 @@ function Movies() {
                     dispatch({ type: "ADD_MOVIE", payload: movie });
                   }}
                 >
+                  {/*Button should say "Movie added to wishlist when clicked*/}
                   Add to wishlist
                 </Button>
               </Movie>

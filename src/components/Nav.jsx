@@ -8,6 +8,7 @@ function Nav() {
 
   return (
     <nav className="flex items-center justify-between py-6 px-10 bg-zinc-900 border-b border-zinc-800">
+      {/*logo should lead back to home page*/}
       <div className="text-2xl font-black tracking-tighter text-emerald-500">
         WATCHLIST<span className="text-white">PRO</span>
       </div>
